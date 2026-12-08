@@ -3,28 +3,27 @@ package main
 import (
 	"fmt"
 	"os"
-	"time"
 )
 
 func main() {
-	tasks, err := loadTasks()
 
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
-		os.Exit(1)
-	}
-	fmt.Println("loaded tasks:", len(tasks))
-
-	now := time.Now()
-	t := newTask(len(tasks)+1,"test test", "todo",now,now)
-	tasks = append(tasks,*t )
-	err = saveTasks(tasks)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
+	if len(os.Args) < 2{
+		fmt.Fprintln(os.Stderr, "usage: task-cli <command> [arguments]")
 		os.Exit(1)
 	}
 
-	fmt.Println("saved tasks:", len(tasks))
+	command := os.Args[1]
+
+	switch command {
+	case "add":
+		 handleAdd(os.Args[2:])
+	default:
+		fmt.Fprintf(os.Stderr, "something %q happened\n",command )
+	}
+
+
+
+
 	// for i, arg := range os.Args {
 	// 	// fmt.Printf("%d %s\n", i,arg)
 	// }
