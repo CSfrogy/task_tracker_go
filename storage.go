@@ -20,7 +20,9 @@ func loadTasks() ([]task, error) {
 
 	if len(data) == 0 {
 		return []task{}, nil
+		
 	}
+
 
 	var tasks []task
 	err = json.Unmarshal(data, &tasks)

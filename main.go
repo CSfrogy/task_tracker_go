@@ -6,20 +6,34 @@ import (
 )
 
 func main() {
-
 	if len(os.Args) < 2{
 		fmt.Fprintln(os.Stderr, "usage: task-cli <command> [arguments]")
 		os.Exit(1)
 	}
 
+	tasks, err := loadTasks()
+	if err != nil {
+		fmt.Fprintln(os.Stderr,"error:",err)
+		os.Exit(1)
+	}
+
+
+
 	command := os.Args[1]
 
 	switch command {
 	case "add":
-		 handleAdd(os.Args[2:])
+		tasks,err = handleAdd(tasks,os.Args[2:])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
 	default:
-		fmt.Fprintf(os.Stderr, "something %q happened\n",command )
+		fmt.Fprintf(os.Stderr, "unknown command %q\n",command )
+		os.Exit(1)
 	}
+
+	
 
 
 

@@ -1,9 +1,8 @@
 package main
 
-import "fmt"
+import "errors"
 
 
-func handleAdd (args []string){
-	fmt.Println("add called")
+func handleAdd(tasks []task, args []string)([]task,error){
 
 }
